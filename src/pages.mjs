@@ -1,7 +1,6 @@
-const heroImage = '<img src="/assets/makers-hero.webp" alt="작업실에서 조명 시제품을 함께 살펴보는 제작자 두 사람" width="1536" height="1024" fetchpriority="high">';
+const heroImage = '<img src="/assets/makers-hero.webp" alt="책상 정리함의 스케치, 회색 시제품, 민트색 완성품을 나란히 놓은 모습" width="1400" height="1120" fetchpriority="high">';
 const previewOnly = process.env.SITE_PREVIEW_ONLY === "true";
 const detailImage = '<img src="/assets/prototype-workbench.webp" alt="조명 시제품과 제작 스케치, 재료가 놓인 작업대" width="1200" height="800" loading="lazy">';
-const imageNote = "AI로 제작한 임시 이미지";
 const briefing = '<a class="button" href="/briefing/">온라인 설명회 신청</a>';
 const inquiry = '<a class="button" href="/contact/">펀딩 문의하기</a>';
 const inquiryForm = {
@@ -40,7 +39,7 @@ function callout(title, body, action) {
 function editorial(title, body) {
   return `<section class="container section editorial" data-reveal>
     <div><h2>${title}</h2>${body}</div>
-    <figure>${detailImage}<figcaption>${imageNote}</figcaption></figure>
+    <figure>${detailImage}</figure>
   </section>`;
 }
 
@@ -109,7 +108,6 @@ export const pages = {
               <button type="button" data-slide="1" aria-label="다음 사진">›</button>
             </div>
           </div>
-          <figcaption>${imageNote}</figcaption>
         </figure>
         </div>
       </section>
@@ -119,7 +117,7 @@ export const pages = {
           <p>제품을 만들고 싶은 제작자와 새로운 제품을 발견하고 싶은 구매자가 만나는 곳입니다. 제작자는 아이디어를 올려 펀딩을 시작하고, 구매자는 관심 있는 프로젝트에 참여할 수 있습니다.</p>
           <a class="text-link" href="/about/">회사 소개</a>
         </div>
-        <figure>${detailImage}<figcaption>${imageNote}</figcaption></figure>
+        <figure>${detailImage}</figure>
       </section>
       <section class="container section home-steps" id="journey" data-reveal>
         <div class="section-heading">
@@ -152,7 +150,7 @@ export const pages = {
       <section id="backers" class="container section editorial" data-reveal>
         <div><h2>구매자 안내</h2><p>진행 중인 프로젝트에서 제작자가 어떤 제품을 만들고 싶은지 살펴보세요. 마음에 드는 제품을 발견하면 해당 프로젝트의 펀딩에 참여할 수 있습니다.</p>
         <p class="status">진행 중인 펀딩 목록 링크 준비 중</p></div>
-        <figure>${detailImage}<figcaption>${imageNote}</figcaption></figure>
+        <figure>${detailImage}</figure>
       </section>
       <section id="service-faq" class="container section" data-reveal><h2>이용 안내</h2>${faq}</section>`
       + callout("온라인 설명회", "제품 펀딩을 준비하는 제작자를 위한 설명회입니다.", briefing),
