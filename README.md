@@ -11,7 +11,11 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory dist
 
 ## GitHub Pages 배포
 
-`main`에 푸시하면 GitHub Actions가 사이트를 빌드하고 Pages에 배포합니다. 저장소의 Pages 게시 소스는 GitHub Actions입니다. Pages에서는 문의와 설명회 신청을 접수 준비 중으로 표시합니다. 실제 접수에는 Netlify Forms 연결이 필요합니다.
+`main`에 푸시하면 GitHub Actions가 사이트를 빌드하고 Pages에 배포합니다. 문의는 Google Forms로 접수하며, 설명회 신청은 Pages에서 접수 준비 중으로 표시합니다.
+
+## Google Forms 문의 접수
+
+`/contact/`의 이름, 이메일, 문의 내용은 기존 페이지에서 입력합니다. 제출하면 Google Forms의 확인 화면이 열리고, 운영자는 [Google Forms 편집 화면](https://docs.google.com/forms/d/1dl6f70MEhXX0NUMKqMAEIxvzOinT_L3JlnX6z8O8eZQ/edit)의 응답 탭에서 내용을 확인합니다. 양식을 교체하거나 질문을 삭제한 뒤 다시 만들면 `src/pages.mjs`의 `inquiryForm` 양식 주소와 질문 ID를 확인해 갱신합니다. 로컬 미리보기에서는 입력 검증만 동작합니다.
 
 ## Netlify 연결
 
@@ -19,10 +23,9 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory dist
 
 | 페이지 | Netlify 폼 이름 | 완료 화면 |
 | --- | --- | --- |
-| 문의 `/contact/` | `funding-inquiry` | `/contact/complete/` |
 | 설명회 신청 `/briefing/` | `briefing-registration` | `/briefing/complete/` |
 
-배포 사이트에서 폼별 테스트 제출을 한 건씩 보내고 Netlify Forms의 접수 내역과 완료 화면을 확인합니다. 운영 담당자가 대시보드에서 접수 내역을 확인하거나 Forms의 Submission notifications에 담당자 이메일을 추가할 수 있습니다. 참가자 안내와 문의 답변은 운영자가 작성해 보냅니다. 자동 회신을 추가하려면 발신 계정과 발송 서비스, 안내 문구를 먼저 확정합니다. 로컬 미리보기의 폼은 유효성 확인만 제공하며 전송하지 않습니다.
+Netlify 배포 사이트에서 설명회 신청을 테스트하고 Netlify Forms의 접수 내역과 완료 화면을 확인합니다. 운영 담당자가 대시보드에서 신청을 확인하거나 Forms의 Submission notifications에 담당자 이메일을 추가할 수 있습니다. 참가자 안내는 운영자가 작성해 보냅니다.
 
 ## 공개 전 확인 항목
 
@@ -32,5 +35,5 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory dist
 | 회사 소개 | 확인된 플랫폼 설명 | 공식 법인명, 회사 및 팀 소개, 공개 연락처 |
 | 서비스 | 제품 기획 등록 및 진행 중인 펀딩 목록 링크 준비 중 | 실제 URL과 제공 시점, 등록 조건, 심사 여부, 비용 |
 | 프로젝트·사례 | 인터뷰와 프로젝트 목록 준비 중 | 공개 가능한 원고·사진과 사용 동의, 실적과 후기의 근거 |
-| 문의 | Netlify Forms 제출 화면 | 운영 사이트, 접수 담당자, 개인정보 처리 안내와 보관 기준 |
+| 문의 | 사이트 내 Google Forms 연동 입력 화면 | 접수 담당자, 개인정보 처리 안내와 보관 기준 |
 | 온라인 설명회 | 온라인, 일정 추후 안내 | 개최 날짜·시간, 온라인 접속 링크, 참가자 안내 발송 담당자 |

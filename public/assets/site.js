@@ -59,7 +59,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
 }
 
 if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
-  document.querySelectorAll(".submission").forEach((form) => {
+  document.querySelectorAll("form.submission").forEach((form) => {
     const note = form.querySelector(".preview-note");
     note.hidden = false;
     form.addEventListener("submit", (event) => {

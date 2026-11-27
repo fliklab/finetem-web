@@ -4,6 +4,12 @@ const detailImage = '<img src="/assets/prototype-workbench.webp" alt="조명 시
 const imageNote = "AI로 제작한 임시 이미지";
 const briefing = '<a class="button" href="/briefing/">온라인 설명회 신청</a>';
 const inquiry = '<a class="button" href="/contact/">펀딩 문의하기</a>';
+const inquiryForm = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSfyMvMW4haGWjQ_Gw81f1tQQU6fnqKwrg4SgXOB1PReCrJVGQ/formResponse",
+  name: "entry.1047771207",
+  email: "entry.1283860558",
+  message: "entry.533812915",
+};
 
 const steps = `
   <ol class="steps">
@@ -38,24 +44,27 @@ function editorial(title, body) {
   </section>`;
 }
 
-function netlifyForm({ name, path, title, fieldName, label, required, button, purpose }) {
-  if (previewOnly) {
+function submissionForm({ name, path, title, fieldName, label, required, button, purpose, googleForm }) {
+  if (previewOnly && !googleForm) {
     return `<section class="submission" aria-labelledby="form-title">
       <h2 id="form-title">${title}</h2>
       <p>이 사이트는 미리보기입니다. 접수는 준비 중입니다.</p>
     </section>`;
   }
 
-  return `<form class="submission" name="${name}" method="POST" action="${path}complete/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="form-title">
-    <input type="hidden" name="form-name" value="${name}">
+  const action = googleForm?.action ?? `${path}complete/`;
+  const netlifyAttributes = googleForm ? "" : ' data-netlify="true" netlify-honeypot="bot-field"';
+
+  return `<form class="submission" name="${name}" method="POST" action="${action}"${netlifyAttributes} aria-labelledby="form-title">
+    ${googleForm ? "" : `<input type="hidden" name="form-name" value="${name}">`}
     <h2 id="form-title">${title}</h2>
-    <p class="preview-note" role="status" hidden>로컬 미리보기에서는 입력을 확인할 수 있습니다. 실제 접수는 Netlify 배포 사이트에서 가능합니다.</p>
-    <div class="field"><label for="name">이름</label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
-    <div class="field"><label for="email">이메일</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
-    <div class="field"><label for="message">${label}${required ? "" : ' <span class="muted">(선택)</span>'}</label><textarea id="message" name="${fieldName}" rows="4" maxlength="2000"${required ? " required" : ""}></textarea></div>
+    <p class="preview-note" role="status" hidden>로컬 미리보기에서는 입력을 확인할 수 있습니다. 실제 접수는 배포 사이트에서 가능합니다.</p>
+    <div class="field"><label for="name">이름</label><input id="name" name="${googleForm?.name ?? "name"}" type="text" autocomplete="name" maxlength="100" required></div>
+    <div class="field"><label for="email">이메일</label><input id="email" name="${googleForm?.email ?? "email"}" type="email" autocomplete="email" maxlength="254" required></div>
+    <div class="field"><label for="message">${label}${required ? "" : ' <span class="muted">(선택)</span>'}</label><textarea id="message" name="${googleForm?.message ?? fieldName}" rows="4" maxlength="2000"${required ? " required" : ""}></textarea></div>
     <p class="form-note">${purpose}</p>
     <button class="button" type="submit">${button}</button>
-    <p hidden><label>이 항목은 비워 두세요 <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label></p>
+    ${googleForm ? "" : '<p hidden><label>이 항목은 비워 두세요 <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label></p>'}
   </form>`;
 }
 
@@ -163,7 +172,7 @@ export const pages = {
       <div><h1 id="page-title">문의</h1><p class="lead">제품 기획을 등록하거나 펀딩을 시작하는 과정에서 궁금한 점을 남겨 주세요.</p>
         <p>온라인 설명회에 참석하고 싶다면 <a href="/briefing/">설명회 신청 페이지</a>를 이용해 주세요.</p>
       </div>
-      ${netlifyForm({ name: "funding-inquiry", path: "/contact/", title: "문의 남기기", fieldName: "message", label: "문의 내용", required: true, button: "문의 보내기", purpose: "입력하신 정보는 문의 확인과 답변에 사용됩니다." })}
+      ${submissionForm({ name: "funding-inquiry", title: "문의 남기기", label: "문의 내용", required: true, button: "문의 보내기", purpose: "입력하신 정보는 문의 확인과 답변에 사용됩니다.", googleForm: inquiryForm })}
     </section>`,
   },
   "/briefing/": {
@@ -174,7 +183,7 @@ export const pages = {
         <dl class="event-details"><div><dt>일정</dt><dd>추후 안내</dd></div><div><dt>진행 방식</dt><dd>온라인</dd></div></dl>
         ${previewOnly ? "" : "<p>일정과 접속 방법은 신청하신 이메일로 안내합니다.</p>"}
       </div>
-      ${netlifyForm({ name: "briefing-registration", path: "/briefing/", title: "참석 신청서", fieldName: "question", label: "설명회에서 궁금한 점", required: false, button: "참석 신청하기", purpose: "입력하신 정보는 신청 확인과 설명회 안내에 사용됩니다." })}
+      ${submissionForm({ name: "briefing-registration", path: "/briefing/", title: "참석 신청서", fieldName: "question", label: "설명회에서 궁금한 점", required: false, button: "참석 신청하기", purpose: "입력하신 정보는 신청 확인과 설명회 안내에 사용됩니다." })}
     </section>`,
   },
   "/contact/complete/": confirmation("문의를 접수했습니다", "남겨 주신 이메일로 답변을 안내합니다.", "/contact/"),
