@@ -7,7 +7,7 @@ const inquiry = '<a class="button" href="/contact/">펀딩 문의하기</a>';
 const inquiryForm = {
   action: "https://docs.google.com/forms/d/e/1FAIpQLSfyMvMW4haGWjQ_Gw81f1tQQU6fnqKwrg4SgXOB1PReCrJVGQ/formResponse",
   name: "entry.1047771207",
-  email: "entry.1283860558",
+  email: "emailAddress",
   message: "entry.533812915",
 };
 
