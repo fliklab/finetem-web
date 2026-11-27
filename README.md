@@ -15,7 +15,7 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory dist
 
 ## Google Forms 문의 접수
 
-`/contact/`의 이름, 이메일, 문의 내용은 기존 페이지에서 입력합니다. 제출하면 Google Forms의 확인 화면이 열리고, 운영자는 [Google Forms 편집 화면](https://docs.google.com/forms/d/1dl6f70MEhXX0NUMKqMAEIxvzOinT_L3JlnX6z8O8eZQ/edit)의 응답 탭에서 내용을 확인합니다. 양식을 교체하거나 질문을 삭제한 뒤 다시 만들면 `src/pages.mjs`의 `inquiryForm` 양식 주소와 질문 ID를 확인해 갱신합니다. 로컬 미리보기에서는 입력 검증만 동작합니다.
+`/contact/`의 이름, 이메일, 문의 내용은 기존 페이지에서 입력합니다. 제출하면 새 탭에서 Google Forms의 확인 화면이 열리고, 운영자는 [Google Forms 편집 화면](https://docs.google.com/forms/d/1dl6f70MEhXX0NUMKqMAEIxvzOinT_L3JlnX6z8O8eZQ/edit)의 응답 탭에서 내용을 확인합니다. 양식을 교체하거나 질문을 삭제한 뒤 다시 만들면 `src/pages.mjs`의 `inquiryForm` 양식 주소와 질문 ID를 확인해 갱신합니다. 로컬 미리보기에서는 입력 검증만 동작합니다.
 
 ## Netlify 연결
 

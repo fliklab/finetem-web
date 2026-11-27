@@ -53,9 +53,11 @@ function submissionForm({ name, path, title, fieldName, label, required, button,
   }
 
   const action = googleForm?.action ?? `${path}complete/`;
-  const netlifyAttributes = googleForm ? "" : ' data-netlify="true" netlify-honeypot="bot-field"';
+  const submissionAttributes = googleForm
+    ? ' target="_blank" rel="noopener"'
+    : ' data-netlify="true" netlify-honeypot="bot-field"';
 
-  return `<form class="submission" name="${name}" method="POST" action="${action}"${netlifyAttributes} aria-labelledby="form-title">
+  return `<form class="submission" name="${name}" method="POST" action="${action}"${submissionAttributes} aria-labelledby="form-title">
     ${googleForm ? "" : `<input type="hidden" name="form-name" value="${name}">`}
     <h2 id="form-title">${title}</h2>
     <p class="preview-note" role="status" hidden>로컬 미리보기에서는 입력을 확인할 수 있습니다. 실제 접수는 배포 사이트에서 가능합니다.</p>
@@ -172,7 +174,7 @@ export const pages = {
       <div><h1 id="page-title">문의</h1><p class="lead">제품 기획을 등록하거나 펀딩을 시작하는 과정에서 궁금한 점을 남겨 주세요.</p>
         <p>온라인 설명회에 참석하고 싶다면 <a href="/briefing/">설명회 신청 페이지</a>를 이용해 주세요.</p>
       </div>
-      ${submissionForm({ name: "funding-inquiry", title: "문의 남기기", label: "문의 내용", required: true, button: "문의 보내기", purpose: "입력하신 정보는 문의 확인과 답변에 사용됩니다.", googleForm: inquiryForm })}
+      ${submissionForm({ name: "funding-inquiry", title: "문의 남기기", label: "문의 내용", required: true, button: "문의 보내기", purpose: "입력하신 정보는 문의 확인과 답변에 사용됩니다. 접수 결과는 새 탭에서 열립니다.", googleForm: inquiryForm })}
     </section>`,
   },
   "/briefing/": {
